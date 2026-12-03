@@ -1,35 +1,36 @@
 import './globals.css';
-import { getTournoi } from '../lib/data';
+import { NOM, SIGLE } from '../lib/site';
 
-export const dynamic = 'force-dynamic';
+export const metadata = {
+  title: `${SIGLE} – ${NOM}`,
+  description: 'Tournoi TAG-CI, journée de la santé et activités sociales de la communauté guinéenne de Treichville.',
+};
 
-export async function generateMetadata() {
-  const t = await getTournoi();
-  return { title: t ? t.nom : 'Tournoi', description: 'Résultats, calendrier et classement en direct' };
-}
-
-export default async function RootLayout({ children }) {
-  const t = await getTournoi();
+export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body>
         <header>
           <div className="bar">
-            <div className="titre">{t ? t.nom : 'Tournoi'}</div>
-            <div className="sous">{t && t.edition ? `${t.edition}e édition` : ''}{t && t.saison ? ` · ${t.saison}` : ''}</div>
+            <a href="/" className="marque"><img src="/logo.jpg" alt={SIGLE} /><span>{SIGLE}</span></a>
           </div>
           <nav>
             <a href="/">Accueil</a>
-            <a href="/matchs">Matchs</a>
-            <a href="/classement">Classement</a>
-            <a href="/equipes">Équipes</a>
-            <a href="/stats">Buteurs et stats</a>
-            <a href="/communiques">Communiqués</a>
-            <a href="/suspendus">Suspendus</a>
+            <a href="/lamicale">L'Amicale</a>
+            <a href="/activites">Activités</a>
+            <a href="/actualites">Actualités</a>
+            <a href="/galerie">Galerie</a>
+            <a href="/agenda">Agenda</a>
+            <a href="/contact">Contact</a>
+            <a href="/rejoindre" className="cta">Rejoindre</a>
           </nav>
+          <div className="tricolore" />
         </header>
         <main>{children}</main>
-        <footer>{t ? t.nom : ''}</footer>
+        <footer>
+          <div className="tricolore" />
+          <p>{NOM} · Depuis 2021 · Treichville, Abidjan</p>
+        </footer>
       </body>
     </html>
   );
