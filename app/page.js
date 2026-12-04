@@ -10,7 +10,7 @@ export default async function Accueil() {
   return (
     <>
       <section className="hero">
-        <img src="/logo.jpg" alt="AJGT" />
+        <img src="/logo.png" alt="AJGT" />
         <h1>Amicale des Jeunes Guinéens de Treichville</h1>
         <p>Depuis 2021 · Treichville, Abidjan</p>
         <div className="boutons">

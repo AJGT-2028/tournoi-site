@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
       <body>
         <header>
           <div className="bar">
-            <a href="/" className="marque"><img src="/logo.jpg" alt={SIGLE} /><span>{SIGLE}</span></a>
+            <a href="/" className="marque"><img src="/logo.png" alt={SIGLE} /><span>{SIGLE}</span></a>
           </div>
           <nav>
             <a href="/">Accueil</a>
