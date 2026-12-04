@@ -1,3 +1,4 @@
+import TagNav from '../../components/TagNav';
 import { supabase } from '../../lib/supabase';
 import { getTournoi } from '../../lib/data';
 
@@ -10,6 +11,7 @@ export default async function Suspendus() {
   const motifs = { rouge: 'Carton rouge', jaunes: 'Cumul de jaunes', autre: 'Décision disciplinaire' };
   return (
     <>
+      <TagNav actif="suspendus" />
       <h1>Suspendus</h1>
       <p className="vide">Joueurs indisponibles au prochain match.</p>
       {(data || []).length === 0 ? <p className="vide">Aucun joueur suspendu.</p> : (

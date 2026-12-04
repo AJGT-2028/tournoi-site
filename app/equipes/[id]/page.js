@@ -1,3 +1,4 @@
+import TagNav from '../../../components/TagNav';
 import { supabase } from '../../../lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -11,6 +12,7 @@ export default async function Equipe({ params }) {
   (stats || []).forEach((s) => { st[s.joueur_id] = s; });
   return (
     <>
+      <TagNav actif="equipes" />
       <h1>{eq.nom}</h1>
       <div className="wrap">
         <table>

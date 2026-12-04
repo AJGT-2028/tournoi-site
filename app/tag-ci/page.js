@@ -1,3 +1,4 @@
+import TagNav from '../../components/TagNav';
 import { supabase } from '../../lib/supabase';
 import { getTournoi, getMatchs, fmtDate } from '../../lib/data';
 import MatchCard from '../../components/MatchCard';
@@ -20,10 +21,7 @@ export default async function TagCi() {
   return (
     <>
       <h1>{t.nom}</h1>
-      <div className="liens">
-        <a href="/matchs">Matchs</a><a href="/classement">Classement</a><a href="/equipes">Équipes</a>
-        <a href="/stats">Buteurs et stats</a><a href="/communiques">Communiqués</a><a href="/suspendus">Suspendus</a>
-      </div>
+      <TagNav actif="accueil" />
       <div className="kpis">
         <div className="kpi"><b>{count || 0}</b><span>Équipes</span></div>
         <div className="kpi"><b>{joues.length}/{matchs.length}</b><span>Matchs joués</span></div>

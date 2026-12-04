@@ -1,3 +1,4 @@
+import TagNav from '../../components/TagNav';
 import { supabase } from '../../lib/supabase';
 import { getTournoi } from '../../lib/data';
 
@@ -10,6 +11,7 @@ export default async function Equipes() {
   const equipes = (data || []).map((d) => d.equipe).filter(Boolean).sort((a, b) => a.nom.localeCompare(b.nom));
   return (
     <>
+      <TagNav actif="equipes" />
       <h1>Équipes</h1>
       {equipes.length === 0 && <p className="vide">Aucune équipe inscrite.</p>}
       <div className="grille">

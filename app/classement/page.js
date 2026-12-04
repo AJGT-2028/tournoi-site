@@ -1,3 +1,4 @@
+import TagNav from '../../components/TagNav';
 import { supabase } from '../../lib/supabase';
 import { getTournoi } from '../../lib/data';
 
@@ -20,6 +21,7 @@ export default async function Classement() {
 
   return (
     <>
+      <TagNav actif="classement" />
       <h1>Classement</h1>
       {cles.length === 0 && <p className="vide">Aucune équipe inscrite.</p>}
       {cles.map((k) => {

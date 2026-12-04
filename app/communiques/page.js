@@ -1,3 +1,4 @@
+import TagNav from '../../components/TagNav';
 import { supabase } from '../../lib/supabase';
 import { getTournoi, fmtDate } from '../../lib/data';
 
@@ -9,6 +10,7 @@ export default async function Communiques() {
   const { data } = await supabase.from('communique').select('*').eq('tournoi_id', t.id).eq('publie', true).order('publie_le', { ascending: false });
   return (
     <>
+      <TagNav actif="communiques" />
       <h1>Communiqués</h1>
       {(data || []).length === 0 && <p className="vide">Aucun communiqué.</p>}
       {(data || []).map((c) => (

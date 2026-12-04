@@ -1,5 +1,9 @@
 import { fmtDate } from '../lib/data';
 
+function heure(d) {
+  return new Date(d).toLocaleTimeString('fr-FR', { timeZone: 'Africa/Abidjan', hour: '2-digit', minute: '2-digit' });
+}
+
 function Equipe({ e }) {
   return (
     <div className="eq">
@@ -9,8 +13,10 @@ function Equipe({ e }) {
   );
 }
 
-export default function MatchCard({ m }) {
+export default function MatchCard({ m, court }) {
   const joue = m.statut === 'termine' || m.statut === 'en_cours';
+  const quand = !m.date_heure ? 'Date à confirmer' : court ? heure(m.date_heure) : fmtDate(m.date_heure);
+  const infos = [m.grp && m.grp.nom, quand, m.stade].filter(Boolean).join(' · ');
   return (
     <div className="card match">
       <div className="ligne">
@@ -19,7 +25,7 @@ export default function MatchCard({ m }) {
         <Equipe e={m.ext} />
       </div>
       <div className="meta">
-        {fmtDate(m.date_heure)}{m.stade ? ` · ${m.stade}` : ''}
+        {infos}
         {m.statut === 'en_cours' ? ' · EN COURS' : ''}
         {m.statut === 'reporte' ? ' · REPORTÉ' : ''}
       </div>

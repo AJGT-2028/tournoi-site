@@ -1,3 +1,4 @@
+import TagNav from '../../components/TagNav';
 import { supabase } from '../../lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,7 @@ export default async function Stats() {
   const cartons = (data || []).filter((b) => b.jaunes > 0 || b.rouges > 0);
   return (
     <>
+      <TagNav actif="stats" />
       <h1>Buteurs et stats</h1>
       <h2>Meilleurs buteurs</h2>
       {buteurs.length === 0 ? <p className="vide">Aucun but marqué.</p> : (
